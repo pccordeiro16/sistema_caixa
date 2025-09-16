@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Do Tempero & Especiarias</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+  
+    :root {
+      --cor-primaria: #2E7D32;   
+      --cor-secundaria: #1B5E20; 
+      --cor-fundo: #F5F5DC;      
+      --cor-card: #ffffff;       
+      --cor-texto: #2C2C2C;      
+      --cor-destaque: #FFD54F;  
+      --cor-alerta: #C62828;  
+      --cor-botao: #2E7D32;      
+      --cor-botao-hover: #1B5E20;
+    }
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      background: var(--cor-primaria);
+      color: var(--cor-card);
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header button {
+      background: var(--cor-card);
+      color: var(--cor-primaria);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    header button:hover {
+      background: var(--cor-secundaria);
+      color: var(--cor-card);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    section {
+      background: var(--cor-card);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cor-secundaria);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      padding: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      background: var(--cor-botao);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background: var(--cor-botao-hover);
+    }
+
+    .btn-remover {
+      background: var(--cor-alerta);
+    }
+
+    .btn-remover:hover {
+      background: #8B0000;
+    }
+
+    .total {
+      font-weight: bold;
+      color: var(--cor-destaque);
+      margin-top: 10px;
+    }
+
+    .alerta {
+      color: var(--cor-alerta);
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    footer {
+      margin-top: 20px;
+      background: var(--cor-secundaria);
+      color: var(--cor-card);
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    input, select {
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--cor-primaria);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: 0.3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class= "fa-solid fa-cash-register"></i> Caixa - Casa Do Tempero & Especiarias</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2><i class="fa-solid fa-pepper-hot"></i> Produtos</h2>
+      <input type="text" id="busca" placeholder="Buscar produto...">
+      <ul id="lista-produtos"></ul>
+    </section>
+
+    <section>
+      <h2><i class="fa-solid fa-basket-shopping"></i> Carrinho</h2>
+      <ul id="carrinho"></ul>
+      <p class="total">Total: R$ <span id="total">0.00</span></p>
+
+      <label>Forma de pagamento:</label>
+      <select id="pagamento">
+        <option value="pix">Pix</option>
+        <option value="cartao">Cartão</option>
+        <option value="dinheiro">Dinheiro</option>
+      </select>
+
+      <div id="troco-div" style="display:none;">
+        <label>Valor recebido:</label>
+        <input type="number" id="valor-recebido" placeholder="Ex: 50">
+        <p>Troco: R$ <span id="troco">0.00</span></p>
+      </div>
+
+
+      <button class="btn" style="margin-top:10px; width:100%;" onclick="finalizarCompra()">
+        <i class="fa-solid fa-check"></i> Finalizar Compra
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p><i class="fa-solid fa-store"></i> EQUIPE TROIA</p>
+  </footer>
+
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const produtos = [
+      { id: 1, nome: "Rapadura Nordestina", preco: 12 },
+      { id: 2, nome: "Farinha de Mandioca", preco: 8 },
+      { id: 3, nome: "Castanha de Caju", preco: 25 },
+      { id: 4, nome: "Queijo Coalho", preco: 30 },
+      { id: 1, nome: "Rapadura Nordestina", preco: 12 },
+      { id: 2, nome: "Farinha de Mandioca", preco: 8 },
+      { id: 3, nome: "Castanha de Caju", preco: 25 },
+      { id: 4, nome: "Queijo Coalho", preco: 30 },{ id: 1, nome: "Rapadura Nordestina", preco: 12 },
+      { id: 2, nome: "Farinha de Mandioca", preco: 8 },
+      { id: 3, nome: "Castanha de Caju", preco: 25 },
+      { id: 4, nome: "Queijo Coalho", preco: 30 },
+      { id: 5, nome: "Cuscuz de Milho", preco: 10 }
+    ];
+
+    let carrinho = [];
+    let desconto = 0;
+
+    const listaProdutos = document.getElementById("lista-produtos");
+    const carrinhoUI = document.getElementById("carrinho");
+    const totalUI = document.getElementById("total");
+    const toast = document.getElementById("toast");
+
+    function renderizarProdutos(filtro="") {
+      listaProdutos.innerHTML = "";
+      produtos
+        .filter(p => p.nome.toLowerCase().includes(filtro.toLowerCase()))
+        .forEach(p => {
+          const li = document.createElement("li");
+          li.innerHTML = `${p.nome} - R$ ${p.preco.toFixed(2)} 
+            <button class="btn" onclick="adicionarAoCarrinho(${p.id})">+</button>`;
+          listaProdutos.appendChild(li);
+        });
+    }
+
+    function renderizarCarrinho() {
+      carrinhoUI.innerHTML = "";
+      carrinho.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item.nome} - R$ ${item.preco.toFixed(2)} 
+          <button class="btn btn-remover" onclick="removerDoCarrinho(${index})">x</button>`;
+        carrinhoUI.appendChild(li);
+      });
+      calcularTotal();
+    }
+
+    function adicionarAoCarrinho(id) {
+      const produto = produtos.find(p => p.id === id);
+      carrinho.push(produto);
+      salvarCarrinho();
+      renderizarCarrinho();
+      mostrarToast(`${produto.nome} adicionado ao carrinho`);
+    }
+
+    function removerDoCarrinho(index) {
+      const removido = carrinho[index];
+      carrinho.splice(index, 1);
+      salvarCarrinho();
+      renderizarCarrinho();
+      mostrarToast(`${removido.nome} removido do carrinho`);
+    }
+
+    function calcularTotal() {
+      let total = carrinho.reduce((sum, item) => sum + item.preco, 0);
+      total -= desconto;
+      totalUI.textContent = total.toFixed(2);
+      return total;
+    }
+
+    function finalizarCompra() {
+      if (carrinho.length === 0) {
+        mostrarToast("Carrinho vazio!", true);
+        return;
+      }
+      const pagamento = document.getElementById("pagamento").value;
+      if (pagamento === "dinheiro") {
+        const recebido = parseFloat(document.getElementById("valor-recebido").value);
+        const total = calcularTotal();
+        if (isNaN(recebido) || recebido < total) {
+          mostrarToast("Valor insuficiente!", true);
+          return;
+        }
+        const troco = recebido - total;
+        document.getElementById("troco").textContent = troco.toFixed(2);
+        mostrarToast("Compra finalizada com sucesso!");
+      } else {
+        mostrarToast("Compra finalizada com sucesso!");
+      }
+      carrinho = [];
+      desconto = 0;
+      salvarCarrinho();
+      renderizarCarrinho();
+    }
+
+    function alternarTema() {
+      if (document.body.getAttribute("data-tema") === "escuro") {
+        document.body.removeAttribute("data-tema");
+      } else {
+        document.body.setAttribute("data-tema", "escuro");
+      }
+    }
+
+    function mostrarToast(msg, erro=false) {
+      toast.textContent = msg;
+      toast.style.background = erro ? "var(--cor-alerta)" : "var(--cor-primaria)";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function salvarCarrinho() {
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    }
+
+    function carregarCarrinho() {
+      const salvo = localStorage.getItem("carrinho");
+      if (salvo) {
+        carrinho = JSON.parse(salvo);
+        renderizarCarrinho();
+      }
+    }
+
+    document.getElementById("pagamento").addEventListener("change", e => {
+      document.getElementById("troco-div").style.display = 
+        e.target.value === "dinheiro" ? "block" : "none";
+    });
+
+    document.getElementById("busca").addEventListener("input", e => {
+      renderizarProdutos(e.target.value);
+    });
+
+    
+    renderizarProdutos();
+    carregarCarrinho();
+  </script>
+</body>
+</html>
